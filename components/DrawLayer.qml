@@ -168,7 +168,8 @@ Item {
 
     onPaint: {
       var ctx = getContext("2d")
-      ctx.clearRect(0, 0, width, height)
+      // Reapply every stroke's style when Qt recreates the backing surface.
+      ctx.reset()
       for (var i = 0; i < root.strokes.length; i++) root.paintStroke(ctx, root.strokes[i])
     }
 
@@ -183,7 +184,7 @@ Item {
 
     onPaint: {
       var ctx = getContext("2d")
-      ctx.clearRect(0, 0, width, height)
+      ctx.reset()
       if (root.activeStroke) root.paintStroke(ctx, root.activeStroke)
     }
 
